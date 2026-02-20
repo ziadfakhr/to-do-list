@@ -1,0 +1,85 @@
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+body{
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(to bottom, #4a90e2, #9b59b6);
+  flex-direction: column; 
+  text-transform: capitalize;
+  color: white;
+}
+
+
+  .card {
+  width: 500px;
+  min-height: 500px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  margin: 20px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  align-items: center;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 8px;
+  border: 1px solid #00bcd4;
+  outline: none;
+  font-size: 16px;
+}
+
+button {
+  background-color: #00bcd4; 
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s ease;
+  height: 40px;
+  width: 100px;
+  display: flex;
+  align-items: center;
+  gap:5px;
+}
+
+button:hover {
+  background-color: #00a1b8;
+}
+.todo-input{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.task
+{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: black;
+  border: rgb(6, 6, 105) solid 2px;
+  border-radius: 10px;
+  padding: 20px;
+}
+#task-list{
+  flex-direction: column;
+    display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 15px;
+}
