@@ -28,24 +28,27 @@ function addTaskToPage(taskObj) {
 
   task.innerHTML = `
     <span>${taskObj.text}</span>
-    <button class="completed">Complete</button>
+    <button class="complete-btn">Complete</button>
     <button class="deleted">Delete</button>
   `;
   tasklist.appendChild(task);
 }
 
 tasklist.addEventListener("click", function (e) {
-  let taskDiv = e.target.parentElement;
-  let taskText = taskDiv.querySelector("span").textContent;
+  let taskDiv = e.target.closest(".task");
+  if (!taskDiv) return;
 
-  if (e.target.classList.contains("completed")) {
-    taskDiv.classList.toggle("completed");
-    let task = tasks.find((t) => t.text === taskText);
+  let taskText = taskDiv.querySelector("span").textContent;
+  let task = tasks.find((t) => t.text === taskText);
+  if (!task) return;
+
+  if (e.target.closest(".complete-btn")) {
     task.completed = !task.completed;
+    taskDiv.classList.toggle("completed", task.completed);
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }
 
-  if (e.target.classList.contains("deleted")) {
+  if (e.target.closest(".deleted")) {
     taskDiv.remove();
     tasks = tasks.filter((t) => t.text !== taskText);
     localStorage.setItem("tasks", JSON.stringify(tasks));
