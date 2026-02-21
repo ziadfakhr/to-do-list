@@ -15,6 +15,7 @@ body {
   flex-direction: column;
   text-transform: capitalize;
   color: white;
+    gap: 20px;
 }
 
 
@@ -161,3 +162,4 @@ button:hover {
     font-size: 13px;
   }
 }
+
