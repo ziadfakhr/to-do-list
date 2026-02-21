@@ -4,27 +4,29 @@
       box-sizing: border-box;
     }
 
-body{
+body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  padding: 20px;
   background: linear-gradient(to bottom, #4a90e2, #9b59b6);
-  flex-direction: column; 
+  flex-direction: column;
   text-transform: capitalize;
   color: white;
 }
 
 
-  .card {
-  width: 500px;
-  min-height: 500px;
+.card {
+  width: 100%;
+  max-width: 500px;
+  min-height: 400px;
   background-color: #fff;
   border-radius: 12px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  padding: 30px;
-  margin: 20px auto;
+  padding: 20px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   gap: 15px;
@@ -59,27 +61,103 @@ button {
 button:hover {
   background-color: #00a1b8;
 }
+
+.task button {
+  width: auto;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
 .todo-input{
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.task
-{
+.task {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   gap: 10px;
   color: black;
-  border: rgb(6, 6, 105) solid 2px;
+  border: 2px solid rgb(6, 6, 105);
   border-radius: 10px;
-  padding: 20px;
-}
-#task-list{
-  flex-direction: column;
-    display: flex;
-  justify-content: center;
-  align-items: center;
+  padding: 15px 20px;
   width: 100%;
-  gap: 15px;
+  transition: opacity 0.3s ease;
+}
+
+.task.completed {
+  opacity: 0.7;
+  border-color: #00bcd4;
+  background: rgba(0, 188, 212, 0.08);
+}
+
+.task.completed span {
+  text-decoration: line-through;
+  color: #666;
+}
+#task-list {
+  flex-direction: column;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  width: 90%;
+
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 15px;
+    min-height: 350px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .todo-input {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .todo-input input {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .todo-input button {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .task {
+    flex-wrap: wrap;
+    padding: 12px 15px;
+    gap: 8px;
+  }
+
+  .task span {
+    flex: 1 1 100%;
+    min-width: 0;
+    word-break: break-word;
+  }
+
+  .task button {
+    flex: 1;
+    min-width: 70px;
+  }
+}
+
+@media (max-width: 380px) {
+  .todo-input button,
+  .task button {
+    min-width: 60px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
 }
